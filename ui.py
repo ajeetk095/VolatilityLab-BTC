@@ -3,7 +3,6 @@ import os
 import requests
 import streamlit as st
 
-# Streamlit discovers this set once; keeping one navigation list prevents duplicate links.
 NAV = [
     ("Dashboard", "pages/1_📊_Dashboard.py"),
     ("Simulations", "pages/2_🧪_Simulations.py"),
@@ -17,32 +16,27 @@ def apply_theme():
     st.markdown("""<style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
     :root{--ink:#eef3f1;--muted:#91a19c;--green:#a4f5c5;--bg:#08110f;--panel:#101d19;--line:#22332c}
-    html,body,[class*="css"]{font-family:'DM Sans',sans-serif}
-    .stApp{background:radial-gradient(ellipse at 75% 0%,#163026 0,transparent 35%),#08110f;color:var(--ink)}
-    h1,h2,h3{font-family:'Space Grotesk',sans-serif!important;letter-spacing:-.04em;color:var(--ink)} h1{font-size:2.7rem!important}
-    p,li{color:#c3d0ca;line-height:1.7}
-    [data-testid="stSidebar"]{background:#0b1512;border-right:1px solid var(--line)} [data-testid="stSidebar"] *{color:var(--ink)}
+    html,body,[class*="css"]{font-family:'DM Sans',sans-serif}.stApp{background:radial-gradient(ellipse at 75% 0%,#163026 0,transparent 35%),#08110f;color:var(--ink)}
+    h1,h2,h3{font-family:'Space Grotesk',sans-serif!important;letter-spacing:-.04em;color:var(--ink)}h1{font-size:2.7rem!important}p,li{color:#c3d0ca;line-height:1.7}
+    [data-testid="stSidebar"]{background:#0b1512;border-right:1px solid var(--line)}[data-testid="stSidebar"] *{color:var(--ink)}
+    /* Streamlit auto-lists pages as well as our curated links; hide its list to avoid duplicates. */
+    [data-testid="stSidebarNav"]{display:none!important}
     .eyebrow{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.13em;color:var(--green);margin:1rem 0}
     .hero-card,.panel,.metric-card{background:linear-gradient(140deg,#14251e,#0d1814);border:1px solid var(--line);border-radius:20px;padding:1.5rem;margin:.5rem 0 1rem}
-    .hero-card{padding:2.2rem;min-height:290px}.hero-card h2{font-size:2.6rem;line-height:1.1}.hero-card p{max-width:560px}
-    .panel h3{margin-top:0}.stButton>button,.stDownloadButton>button{border-radius:10px;border:1px solid #41634f;background:#153124;color:#dfffea;font-weight:600}
-    [data-testid="stMetric"]{background:#101d19;padding:1rem;border:1px solid var(--line);border-radius:14px}
-    [data-testid="stMetricValue"]{font-family:'Space Grotesk',sans-serif;color:var(--green)} .stAlert{border-radius:12px}
-    .small-note{font-size:.82rem;color:var(--muted)} a{color:var(--green)!important}
+    .hero-card{padding:2.2rem;min-height:290px}.hero-card h2{font-size:2.6rem;line-height:1.1}.hero-card p{max-width:560px}.panel h3{margin-top:0}
+    .stButton>button,.stDownloadButton>button{border-radius:10px;border:1px solid #41634f;background:#153124;color:#dfffea;font-weight:600}
+    [data-testid="stMetric"]{background:#101d19;padding:1rem;border:1px solid var(--line);border-radius:14px}[data-testid="stMetricValue"]{font-family:'Space Grotesk',sans-serif;color:var(--green)}
+    .stAlert{border-radius:12px}.small-note{font-size:.82rem;color:var(--muted)}a{color:var(--green)!important}
     </style>""", unsafe_allow_html=True)
 
 
 def render_sidebar(active=""):
-    """Render only the navigation links and project status. The assistant is page-level."""
+    """Render the single curated navigation list and project status."""
     with st.sidebar:
         st.markdown("# ◈ VolatilityLab")
         st.caption("CRYPTO RISK INTELLIGENCE")
-        seen = set()
         for title, path in NAV:
-            if path in seen:
-                continue
-            seen.add(path)
-            st.page_link(path, label=(("●  " if title == active else "   ") + title), use_container_width=True)
+            st.page_link(path, label=("●  " if title == active else "   ") + title, use_container_width=True)
         st.divider()
         st.caption("Research project · MScFE 610 · Group 8665")
         st.caption("Market feed: Yahoo Finance · may be delayed")
@@ -73,29 +67,29 @@ def _chat_completion(messages):
             errors.append(f"{name} is unavailable")
         except (ValueError, KeyError, IndexError):
             errors.append(f"{name} returned an unreadable response")
-    if not any(p[1] for p in providers):
+    if not any(provider[1] for provider in providers):
         return None, "Add OPENROUTER_API_KEY and/or NVIDIA_API_KEY to environment variables or Streamlit secrets to enable the assistant."
     return None, "No configured assistant provider responded. " + "; ".join(errors)
 
 
 def render_chatbot():
-    """Page-bottom AI assistant rendered after page content."""
+    """Render the contextual assistant at the end of the current page."""
     st.divider()
     st.markdown("## ✦ Lab assistant")
-    st.caption("Ask about the information and metrics on this page.")
+    st.caption("Ask about the information, charts, and metrics on this page.")
     if "lab_chat" not in st.session_state:
         st.session_state.lab_chat = []
     context = st.session_state.get("assistant_context", "No page context supplied yet.")
-    chat_container = st.container()
-    with chat_container:
-        for message in st.session_state.lab_chat[-6:]:
-            with st.chat_message(message["role"]):
-                st.markdown(message["content"])
+    for message in st.session_state.lab_chat[-6:]:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
     prompt = st.chat_input("Ask about this page…")
     if prompt:
         st.session_state.lab_chat.append({"role": "user", "content": prompt.strip()})
-        messages = [{"role": "system", "content": "You are VolatilityLab's concise research explainer. Explain the supplied page context in plain language. Do not present outputs as certain forecasts or investment advice."}, {"role": "system", "content": f"PAGE CONTEXT: {context}"}]
-        messages.extend(st.session_state.lab_chat[-8:])
+        messages = [
+            {"role": "system", "content": "You are VolatilityLab's concise research explainer. Explain the supplied page context in plain language. Do not present outputs as certain forecasts or investment advice."},
+            {"role": "system", "content": f"PAGE CONTEXT: {context}"},
+        ] + st.session_state.lab_chat[-8:]
         with st.spinner("Checking available AI providers…"):
             answer, status = _chat_completion(messages)
         if answer:
@@ -104,10 +98,9 @@ def render_chatbot():
         else:
             st.warning(status)
         st.rerun()
-    if st.session_state.lab_chat:
-        if st.button("Clear chat", key="clear_lab_chat"):
-            st.session_state.lab_chat = []
-            st.rerun()
+    if st.session_state.lab_chat and st.button("Clear chat", key="clear_lab_chat"):
+        st.session_state.lab_chat = []
+        st.rerun()
 
 
 def set_context(text):
