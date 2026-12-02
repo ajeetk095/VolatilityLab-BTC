@@ -8,41 +8,58 @@ from ui import apply_theme, render_sidebar, page_header, set_context, render_cha
 st.set_page_config(page_title="Simulations | VolatilityLab", page_icon="🧪", layout="wide")
 apply_theme()
 render_sidebar("Simulations")
-page_header("02 / SCENARIO STUDIO", "Simulations", "Select a live market date range, refresh prices, then run an interactive scenario model. Market data is daily and may be delayed.")
-with st.sidebar:
-    st.markdown("### Simulation controls")
+page_header("02 / SCENARIO STUDIO", "Simulations", "Choose an asset, market context, sample, and horizon. Run the model from live or uploaded data.")
+
+st.markdown("### Simulation controls")
+row1 = st.columns([1, 1, 1, 1])
+with row1[0]:
     ticker = st.text_input("Yahoo Finance ticker", "BTC-USD", key="sim_ticker").strip().upper()
+with row1[1]:
     asset = st.selectbox("Asset type", ["Cryptocurrency", "Other digital asset / token"])
+with row1[2]:
     country = st.selectbox("Country / regulatory context", ["Global / decentralized", "United States", "United Kingdom", "European Union", "India", "Other"])
+with row1[3]:
     market = st.selectbox("Market context", ["Spot", "Exchange-traded product", "Custom / research"])
+
+row2 = st.columns([1, 2, 1, 1])
+with row2[0]:
     source = st.radio("Input data", ["Live market data", "Upload tested CSV"])
-    default_end = date.today()
-    selected_range = st.date_input("Market data date range", value=(default_end - timedelta(days=365 * 2), default_end), max_value=default_end, key="sim_date_range") if source == "Live market data" else None
+with row2[1]:
+    if source == "Live market data":
+        selected_range = st.date_input("Market data date range", value=(date.today() - timedelta(days=365 * 2), date.today()), max_value=date.today(), key="sim_date_range")
+    else:
+        selected_range = None
+        upload = st.file_uploader("Upload CSV: date + Close", type=["csv"])
+with row2[2]:
     horizon = st.slider("Scenario horizon (days)", 7, 180, 30)
+with row2[3]:
     npaths = st.select_slider("Number of simulated paths", options=[250, 500, 1000, 2000], value=1000)
-    upload = st.file_uploader("Upload CSV: date + Close", type=["csv"]) if source == "Upload tested CSV" else None
 
-if source == "Upload tested CSV" and upload is None:
-    st.info("Upload a CSV to continue. Required: a date/time column and Close, Adj Close, or Price column.")
-    set_context("Simulation studio. Upload historical price data or choose live Yahoo Finance daily data, configure model horizon and simulation paths, and press Run simulation.")
-    render_chatbot()
-    st.stop()
-
-button_col, status_col = st.columns([1, 2])
-with button_col:
+action1, action2 = st.columns([1, 1])
+with action1:
     run_clicked = st.button("▶ Run simulation", type="primary", use_container_width=True)
-with status_col:
+with action2:
     refresh_clicked = st.button("↻ Refresh live data", use_container_width=True, disabled=(source != "Live market data"))
 if refresh_clicked:
     load_close.clear()
     st.session_state.pop("simulation_result", None)
     st.rerun()
 
+if source == "Upload tested CSV" and "upload" not in locals():
+    st.info("Upload a tested CSV to continue. Required: a date/time column and Close, Adj Close, or Price column.")
+    set_context("Simulation studio. No uploaded CSV is loaded yet.")
+    render_chatbot()
+    st.stop()
+
 try:
     if source == "Upload tested CSV":
+        if upload is None:
+            st.info("Upload a tested CSV to continue. Required: a date/time column and Close, Adj Close, or Price column.")
+            set_context("Simulation studio. No uploaded CSV is loaded yet.")
+            render_chatbot()
+            st.stop()
         close = uploaded_close(upload)
-        label = f"Uploaded data · {upload.name}"
-        range_label = f"{close.index[0].date()}—{close.index[-1].date()}" if len(close) else "empty"
+        label = f"Uploaded tested data · {upload.name}"
     else:
         if not isinstance(selected_range, (tuple, list)) or len(selected_range) != 2:
             raise ValueError("Choose both a start and end date for the market data range.")
@@ -51,29 +68,26 @@ try:
             raise ValueError("The start date must be earlier than the end date.")
         close = load_close(ticker, start, end)
         label = f"Yahoo Finance · {ticker}"
-        range_label = f"{start}—{end}"
     if len(close) < 100:
-        raise ValueError(f"Only {len(close)} valid observations found; at least 100 are needed. Extend the date range.")
+        raise ValueError(f"Only {len(close)} valid observations found; at least 100 are needed.")
     insights = get_insights(close)
     signature = (source, ticker, str(close.index[0]), str(close.index[-1]), horizon, npaths)
-    st.caption(f"{label} · context: {asset} / {country} / {market} · selected range {range_label} · {len(close):,} observations · daily close")
-    st.caption(f"Data refreshed from cache/provider when needed. Latest observation: {close.index[-1].date()}.")
-    if run_clicked or st.session_state.get("simulation_signature") != signature:
-        if run_clicked or "simulation_result" not in st.session_state:
-            with st.spinner("Fitting the selected model and generating scenario paths…"):
-                st.session_state.simulation_result = simulate(close, horizon, npaths)
-                st.session_state.simulation_signature = signature
-        elif st.session_state.get("simulation_signature") != signature:
-            st.info("Controls or dates changed. Select **Run simulation** to calculate results for these settings.")
+    if run_clicked:
+        with st.spinner("Running the selected scenario model…"):
+            st.session_state.simulation_result = simulate(close, horizon, npaths)
+            st.session_state.simulation_signature = signature
+    elif st.session_state.get("simulation_signature") != signature:
+        st.session_state.pop("simulation_result", None)
     result = st.session_state.get("simulation_result")
+    st.caption(f"{label} · context: {asset} / {country} / {market} · {close.index[0].date()}—{close.index[-1].date()} · {len(close):,} observations")
     if result is None:
         st.info("Select **Run simulation** to generate scenarios from the loaded market data.")
     else:
-        set_context(f"Simulation for {ticker}; source {label}; period {range_label}; {len(close)} daily observations. Latest price {insights['price']:.4f}, annualized realized volatility {insights['annual_vol']:.2%}; asset {asset}; context {country}/{market}; model {result['model']}.")
-        a, b, c = st.columns(3)
-        a.metric("Latest observed close", f"${insights['price']:,.2f}", f"{insights['change']:+.2%}")
-        b.metric("Annualized realized volatility", f"{insights['annual_vol']:.1%}", insights["regime"])
-        c.metric("Scenario model", result["model"])
+        set_context(f"Simulation for {ticker}; source {label}; country/context {country}; market {market}; asset {asset}; latest price {insights['price']:.4f}; annualized volatility {insights['annual_vol']:.2%}; model {result['model']}.")
+        x, y, z = st.columns(3)
+        x.metric("Latest observed close", f"${insights['price']:,.2f}", f"{insights['change']:+.2%}")
+        y.metric("Annualized realized volatility", f"{insights['annual_vol']:.1%}", insights["regime"])
+        z.metric("Scenario model", result["model"])
         q = result["quantiles"]
         steps = list(range(1, horizon + 1))
         fig = go.Figure()
@@ -91,8 +105,7 @@ try:
         c1, c2 = st.columns(2)
         c1.metric("One-day historical VaR · 95%", f"{result['var95']:.2%}")
         c2.metric("One-day historical expected shortfall · 99%", f"{result['es99']:.2%}")
-        st.info(f"In these simulated paths, {result['prob_below']:.0%} end below the starting price. This is a property of the chosen model/sample, not a real-world probability. Scenario paths are illustrative and are not forecasts.")
-        st.caption("The model attempts GJR-GARCH with Student-t errors and falls back to historical bootstrap if model fitting fails. Yahoo Finance data availability and delay are outside this app's control.")
+        st.info(f"In these simulated paths, {result['prob_below']:.0%} end below the starting price. This is a property of the chosen model/sample, not a real-world probability.")
 except Exception as exc:
     st.error(f"Simulation could not be completed: {exc}")
     set_context(f"Simulation page encountered a data or calculation issue: {exc}")
