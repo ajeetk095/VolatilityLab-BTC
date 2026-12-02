@@ -19,7 +19,6 @@ def apply_theme():
     html,body,[class*="css"]{font-family:'DM Sans',sans-serif}.stApp{background:radial-gradient(ellipse at 75% 0%,#163026 0,transparent 35%),#08110f;color:var(--ink)}
     h1,h2,h3{font-family:'Space Grotesk',sans-serif!important;letter-spacing:-.04em;color:var(--ink)}h1{font-size:2.7rem!important}p,li{color:#c3d0ca;line-height:1.7}
     [data-testid="stSidebar"]{background:#0b1512;border-right:1px solid var(--line)}[data-testid="stSidebar"] *{color:var(--ink)}
-    /* Streamlit auto-lists pages as well as our curated links; hide its list to avoid duplicates. */
     [data-testid="stSidebarNav"]{display:none!important}
     .eyebrow{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.13em;color:var(--green);margin:1rem 0}
     .hero-card,.panel,.metric-card{background:linear-gradient(140deg,#14251e,#0d1814);border:1px solid var(--line);border-radius:20px;padding:1.5rem;margin:.5rem 0 1rem}
@@ -27,11 +26,14 @@ def apply_theme():
     .stButton>button,.stDownloadButton>button{border-radius:10px;border:1px solid #41634f;background:#153124;color:#dfffea;font-weight:600}
     [data-testid="stMetric"]{background:#101d19;padding:1rem;border:1px solid var(--line);border-radius:14px}[data-testid="stMetricValue"]{font-family:'Space Grotesk',sans-serif;color:var(--green)}
     .stAlert{border-radius:12px}.small-note{font-size:.82rem;color:var(--muted)}a{color:var(--green)!important}
+    .lab-assistant-wrap{max-width:760px;margin:0 auto;padding:1rem 0 2.5rem}
+    .lab-assistant-wrap [data-testid="stChatInput"]{position:relative!important;bottom:auto!important;left:auto!important;width:100%!important}
+    [data-testid="stChatFloatingInputContainer"]{position:relative!important;bottom:auto!important;left:auto!important;width:100%!important;padding:0!important}
     </style>""", unsafe_allow_html=True)
 
 
 def render_sidebar(active=""):
-    """Render the single curated navigation list and project status."""
+    """Navigation only; page controls and AI stay with page content."""
     with st.sidebar:
         st.markdown("# ◈ VolatilityLab")
         st.caption("CRYPTO RISK INTELLIGENCE")
@@ -73,7 +75,8 @@ def _chat_completion(messages):
 
 
 def render_chatbot():
-    """Render the contextual assistant at the end of the current page."""
+    """Render a narrow, in-flow assistant at the end of the page."""
+    st.markdown("<div class='lab-assistant-wrap'>", unsafe_allow_html=True)
     st.divider()
     st.markdown("## ✦ Lab assistant")
     st.caption("Ask about the information, charts, and metrics on this page.")
@@ -101,6 +104,7 @@ def render_chatbot():
     if st.session_state.lab_chat and st.button("Clear chat", key="clear_lab_chat"):
         st.session_state.lab_chat = []
         st.rerun()
+    st.markdown("</div>", unsafe_allow_html=True)
 
 
 def set_context(text):

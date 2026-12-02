@@ -9,16 +9,22 @@ st.set_page_config(page_title="Dashboard | VolatilityLab", page_icon="📊", lay
 apply_theme()
 render_sidebar("Dashboard")
 page_header("01 / MARKET PULSE", "Dashboard", "A clear, at-a-glance view of crypto price context, volatility and model caveats.")
-with st.sidebar:
+
+st.markdown("### Market controls")
+control1, control2 = st.columns([2, 1])
+with control1:
     ticker = st.text_input("Dashboard ticker", "BTC-USD", key="dash_ticker").strip().upper()
+with control2:
     years = st.select_slider("History window", options=[1, 2, 3, 5, 8], value=2, key="dash_years")
+
 try:
     end = date.today()
-    close = load_close(ticker, end - timedelta(days=365 * years), end)
+    start = end - timedelta(days=365 * years)
+    close = load_close(ticker, start, end)
     if len(close) < 30:
         raise ValueError("Not enough valid observations. Try another ticker or range.")
     insight = get_insights(close)
-    set_context(f"Dashboard for {ticker}. Latest close {insight['price']:.4f}; recent change {insight['change']:.2%}; annualized realized volatility {insight['annual_vol']:.2%}; regime {insight['regime']}; trend {insight['trend']}.")
+    set_context(f"Dashboard for {ticker}. Current close {insight['price']:.4f}; recent change {insight['change']:.2%}; annualized realized volatility {insight['annual_vol']:.2%}; regime {insight['regime']}; trend {insight['trend']}.")
     m1, m2, m3, m4 = st.columns(4)
     m1.metric(f"{ticker} · latest close", f"${insight['price']:,.2f}", f"{insight['change']:+.2%}")
     m2.metric("30-day realized vol · annualized", f"{insight['annual_vol']:.1%}")
