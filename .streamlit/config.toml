@@ -1,7 +1,7 @@
 [theme]
 base = "light"
 primaryColor = "#2457e6"
-backgroundColor = "#f5f6f9"
+backgroundColor = "#f7f8fb"
 secondaryBackgroundColor = "#ffffff"
 textColor = "#0f172a"
 font = "sans serif"
@@ -15,7 +15,9 @@ enableStaticServing = false
 
 [client]
 toolbarMode = "minimal"
-showErrorDetails = "none"
+# Surface real errors instead of silently swallowing them (was "none", which made
+# every failure look like a blank/broken page with no clue why).
+showErrorDetails = true
 
 [browser]
 gatherUsageStats = false
