@@ -42,6 +42,8 @@ PAGES = {
 
 apply_theme()
 render_sidebar_brand()
-page = st.navigation(PAGES)
+# Set this explicitly so the page links are always rendered in the sidebar,
+# independent of Streamlit's default navigation-position configuration.
+page = st.navigation(PAGES, position="sidebar")
 render_sidebar_footer()
 page.run()
