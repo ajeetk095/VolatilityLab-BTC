@@ -29,14 +29,13 @@ def asset_picker(universe: list[Asset], key: str, label: str = "Crypto asset") -
     if current not in by_symbol:
         current = symbols[0]
 
-    def _remember() -> None:
-        st.session_state["asset_symbol"] = st.session_state[key]
-
     chosen = st.selectbox(
-        label, symbols, index=symbols.index(current), key=key, on_change=_remember,
+        label, symbols, index=symbols.index(current), key=key,
         format_func=lambda s: f"{by_symbol[s].rank}. {by_symbol[s].name} ({s})",
         help="Type to search the 100 largest crypto assets by market cap.",
     )
+    # Persist after rendering instead of using on_change: Streamlit disallows callbacks
+    # on widgets inside forms (the simulation page uses this picker in a form).
     st.session_state["asset_symbol"] = chosen
     return by_symbol[chosen]
 
