@@ -100,7 +100,7 @@ def stationarity(series: pd.Series) -> Stationarity:
     adf_p = kpss_p = None
     if len(x) < 30:
         return Stationarity(None, None)
-       try:
+    try:
         from statsmodels.tsa.stattools import adfuller
 
         with warnings.catch_warnings():
