@@ -3,18 +3,30 @@
 Run with:  streamlit run app.py
 """
 import streamlit as st
-from PIL import Image
-
 from volatilitylab.config import ASSETS_DIR
-from volatilitylab.ui.theme import apply_theme, render_sidebar_footer
+from volatilitylab.ui.theme import apply_theme, render_sidebar_brand, render_sidebar_footer
+
+
+def _favicon() -> "str | st._FaviconInput":
+    """Return the favicon path, or a safe emoji fallback if the asset is missing."""
+    path = ASSETS_DIR / "images" / "favicon.png"
+    return str(path) if path.is_file() else "📊"
+
 
 st.set_page_config(
     page_title="VolatilityLab · Crypto risk analytics",
-    page_icon=Image.open(ASSETS_DIR / "images" / "favicon.png"),
+    page_icon=_favicon(),
     layout="wide",
     initial_sidebar_state="expanded",
 )
-st.logo(str(ASSETS_DIR / "images" / "logo.svg"), size="large", icon_image=str(ASSETS_DIR / "images" / "favicon.png"))
+
+_logo = ASSETS_DIR / "images" / "logo.svg"
+_icon = ASSETS_DIR / "images" / "favicon.png"
+if _logo.is_file():
+    try:
+        st.logo(str(_logo), size="large", icon_image=str(_icon) if _icon.is_file() else None)
+    except Exception:
+        pass  # logo is decorative; never let it break startup
 
 PAGES = {
     "Analytics": [
@@ -29,6 +41,7 @@ PAGES = {
 }
 
 apply_theme()
+render_sidebar_brand()
 page = st.navigation(PAGES)
 render_sidebar_footer()
 page.run()
