@@ -37,18 +37,20 @@ footer { visibility: hidden; }
 .vl-head h1 { font-size: 1.9rem !important; font-weight: 700 !important; margin: 0 !important; padding: 0 !important; line-height: 1.2 !important; }
 .vl-head p { color: var(--vl-muted); margin: 0.3rem 0 0; max-width: 70ch; }
 
-/* Recruiter ticker */
-.vl-banner { display: flex; align-items: stretch; background: var(--vl-ink); color: #e6ebf5; border-radius: var(--vl-radius); overflow: hidden; margin: 0 0 1rem; font-size: 0.86rem; }
+/* Recruiter ticker: duplicate groups make the marquee loop continuously without a blank gap. */
+.vl-banner { display: flex; align-items: stretch; width: 100%; min-width: 0; box-sizing: border-box; background: var(--vl-ink); color: #e6ebf5; border-radius: var(--vl-radius); overflow: hidden; margin: 0 0 1rem; font-size: 0.86rem; }
 .vl-banner .vl-pill { flex: none; display: flex; align-items: center; gap: 0.5rem; background: var(--vl-up); color: #fff; font-weight: 600; padding: 0.55rem 0.9rem; }
 .vl-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #fff; animation: vl-pulse 1.8s ease-in-out infinite; }
-.vl-track { flex: 1; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
-.vl-marquee { display: inline-block; padding-left: 100%; animation: vl-scroll 46s linear infinite; }
+.vl-track { flex: 1 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
+.vl-marquee { display: flex; flex: 0 0 auto; width: max-content; animation: vl-scroll 46s linear infinite; will-change: transform; }
+.vl-marquee-group { display: flex; flex: 0 0 auto; align-items: center; gap: 2.4rem; padding: 0.55rem 2.4rem 0.55rem 1rem; white-space: nowrap; }
 .vl-track:hover .vl-marquee { animation-play-state: paused; }
-.vl-marquee span { margin-right: 2.4rem; }
-@keyframes vl-scroll { to { transform: translateX(-100%); } }
+@keyframes vl-scroll { to { transform: translateX(-50%); } }
 @keyframes vl-pulse { 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) {
-  .vl-marquee { animation: none; padding-left: 0.9rem; white-space: normal; }
+  .vl-marquee { width: 100%; animation: none; transform: none; }
+  .vl-marquee-group { flex-wrap: wrap; white-space: normal; }
+  .vl-marquee-group[aria-hidden="true"] { display: none; }
   .vl-dot { animation: none; }
 }
 
@@ -59,7 +61,7 @@ footer { visibility: hidden; }
 .vl-card ul { margin: 0.2rem 0 0; padding-left: 1.1rem; color: var(--vl-muted); font-size: 0.92rem; }
 
 /* Live price */
-.vl-live { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; background: var(--vl-surface); border: 1px solid var(--vl-line); border-radius: var(--vl-radius); padding: 0.9rem 1.25rem; margin: 0.25rem 0 1rem; }
+.vl-live { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; background: var(--vl-surface); border: 1px solid var(--vl-line); border-radius: var(--vl-radius); padding: 0.9rem 1.1rem; margin: 0.5rem 0 1rem; }
 .vl-live .name { color: var(--vl-muted); font-size: 0.9rem; }
 .vl-live .price { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .vl-live .chg { font-weight: 600; font-variant-numeric: tabular-nums; }
