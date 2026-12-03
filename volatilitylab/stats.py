@@ -100,12 +100,16 @@ def stationarity(series: pd.Series) -> Stationarity:
     adf_p = kpss_p = None
     if len(x) < 30:
         return Stationarity(None, None)
-    try:
+       try:
         from statsmodels.tsa.stattools import adfuller
 
-        adf_p = float(adfuller(x, autolag="AIC")[1])
+        with warnings.catch_warnings():
+            # Silence the statsmodels FutureWarning about the upcoming ADFullerResult change.
+            warnings.simplefilter("ignore")
+            adf_p = float(adfuller(x, autolag="AIC")[1])
     except Exception:
         pass
+
     try:
         from statsmodels.tsa.stattools import kpss
 
