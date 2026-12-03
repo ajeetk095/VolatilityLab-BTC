@@ -1,4 +1,4 @@
-"""Global look and feel: stylesheet, recruiter ticker, sidebar footer."""
+"""Global look and feel: stylesheet, recruiter notification, sidebar footer."""
 from __future__ import annotations
 
 import streamlit as st
@@ -15,22 +15,6 @@ _BANNER_ITEMS = (
 )
 
 
-def _ticker_group(*, hidden: bool = False) -> str:
-    """Build one ticker group; mark the visual duplicate as hidden from assistive technology."""
-    aria_hidden = ' aria-hidden="true"' if hidden else ""
-    items = "".join(f"<span>{item}</span>" for item in _BANNER_ITEMS)
-    return f'<div class="vl-marquee-group"{aria_hidden}>{items}</div>'
-
-
-_BANNER = (
-    '<div class="vl-banner" role="status" aria-label="Developer availability">'
-    '<div class="vl-pill"><span class="vl-dot"></span><span class="txt">Open to work</span></div>'
-    '<div class="vl-track"><div class="vl-marquee">'
-    f"{_ticker_group()}{_ticker_group(hidden=True)}"
-    "</div></div></div>"
-)
-
-
 @st.cache_resource(show_spinner=False)
 def _stylesheet() -> str:
     return (ASSETS_DIR / "styles.css").read_text(encoding="utf-8")
@@ -41,7 +25,26 @@ def apply_theme() -> None:
 
 
 def render_banner() -> None:
-    st.markdown(_BANNER, unsafe_allow_html=True)
+    """Render a static, responsive notice so every message remains visible (no clipped marquee)."""
+    items = "".join(
+        '<span style="display:inline-block;max-width:100%;margin:0 1.25rem 0.4rem 0;white-space:normal;overflow-wrap:anywhere;">'
+        f"{item}</span>"
+        for item in _BANNER_ITEMS
+    )
+    banner = (
+        '<section role="status" aria-label="Developer availability" '
+        'style="box-sizing:border-box;width:100%;margin:0 0 1rem;padding:0.85rem 1rem;'
+        'border:1px solid #cbd5e1;border-left:5px solid #0b8f5a;border-radius:10px;'
+        'background:#f8fafc;color:#0f172a;overflow:visible;">'
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem 0.65rem;margin-bottom:0.55rem;">'
+        '<span aria-hidden="true" style="display:inline-block;width:0.55rem;height:0.55rem;'
+        'flex:none;border-radius:50%;background:#0b8f5a;"></span>'
+        '<strong style="font-size:0.95rem;">Open to work</strong>'
+        '</div>'
+        '<div style="display:flex;flex-wrap:wrap;align-items:flex-start;line-height:1.55;font-size:0.86rem;">'
+        f"{items}</div></section>"
+    )
+    st.markdown(banner, unsafe_allow_html=True)
 
 
 def render_sidebar_footer() -> None:
