@@ -35,9 +35,9 @@ h3 { font-size: 1.08rem !important; font-weight: 600 !important; }
 a { color: var(--vl-accent); }
 footer { visibility: hidden; }
 
-/* Kill Streamlit chrome clutter (running-man status, deploy button) */
+/* Kill Streamlit chrome clutter while retaining its sidebar expand/collapse control. */
 #stStatusWidget, [data-testid="stStatusWidget"], [data-testid="stDecoration"],
-[data-testid="stAppDeployButton"], [data-testid="stToolbar"] { display: none !important; }
+[data-testid="stAppDeployButton"] { display: none !important; }
 
 /* ---------- Scrollbars ---------- */
 .stApp ::-webkit-scrollbar { width: 9px; height: 9px; }
