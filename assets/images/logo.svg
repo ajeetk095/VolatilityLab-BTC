@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="36" viewBox="0 0 190 36" role="img" aria-label="VolatilityLab">
+  <rect x="0" y="4" width="28" height="28" rx="7" fill="#0f172a"/>
+  <polyline points="4,22 9,22 12,12 16,26 19,16 24,16" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="38" y="25" font-family="'IBM Plex Sans','Segoe UI',Arial,sans-serif" font-size="19" font-weight="700" fill="#0f172a" letter-spacing="-0.3">Volatility<tspan fill="#2457e6">Lab</tspan></text>
+</svg>

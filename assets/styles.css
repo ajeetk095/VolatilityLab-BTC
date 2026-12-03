@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --vl-ink: #0f172a;
+  --vl-muted: #5b6678;
+  --vl-line: #e2e6ee;
+  --vl-surface: #ffffff;
+  --vl-bg: #f5f6f9;
+  --vl-accent: #2457e6;
+  --vl-up: #0b8f5a;
+  --vl-down: #cf3a3a;
+  --vl-radius: 10px;
+}
+
+/* Typography: set on text containers only, never on "*", so icon fonts keep working. */
+.stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea, .stApp button,
+.stApp h1, .stApp h2, .stApp h3, .stApp h4, [data-testid="stMarkdownContainer"] {
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+.stApp { color: var(--vl-ink); }
+.stApp p, .stApp li { line-height: 1.6; }
+.block-container { max-width: 1180px; padding-top: 1.1rem; padding-bottom: 3rem; }
+h1, h2, h3 { letter-spacing: -0.015em; color: var(--vl-ink); }
+h2 { font-size: 1.35rem !important; font-weight: 600 !important; }
+h3 { font-size: 1.08rem !important; font-weight: 600 !important; }
+footer { visibility: hidden; }
+
+/* Sidebar */
+[data-testid="stSidebar"] { background: var(--vl-surface); border-right: 1px solid var(--vl-line); }
+.vl-brand { font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; margin: 0.2rem 0 0; color: var(--vl-ink); }
+.vl-brand span { color: var(--vl-accent); }
+.vl-tag { color: var(--vl-muted); font-size: 0.8rem; margin: 0 0 0.6rem; }
+.vl-side-note { color: var(--vl-muted); font-size: 0.78rem; line-height: 1.5; }
+
+/* Page header */
+.vl-head { margin: 0.2rem 0 1rem; }
+.vl-head h1 { font-size: 1.9rem !important; font-weight: 700 !important; margin: 0 !important; padding: 0 !important; line-height: 1.2 !important; }
+.vl-head p { color: var(--vl-muted); margin: 0.3rem 0 0; max-width: 70ch; }
+
+/* Recruiter ticker */
+.vl-banner { display: flex; align-items: stretch; background: var(--vl-ink); color: #e6ebf5; border-radius: var(--vl-radius); overflow: hidden; margin: 0 0 1rem; font-size: 0.86rem; }
+.vl-banner .vl-pill { flex: none; display: flex; align-items: center; gap: 0.5rem; background: var(--vl-up); color: #fff; font-weight: 600; padding: 0.55rem 0.9rem; }
+.vl-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #fff; animation: vl-pulse 1.8s ease-in-out infinite; }
+.vl-track { flex: 1; overflow: hidden; white-space: nowrap; display: flex; align-items: center; }
+.vl-marquee { display: inline-block; padding-left: 100%; animation: vl-scroll 46s linear infinite; }
+.vl-track:hover .vl-marquee { animation-play-state: paused; }
+.vl-marquee span { margin-right: 2.4rem; }
+@keyframes vl-scroll { to { transform: translateX(-100%); } }
+@keyframes vl-pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .vl-marquee { animation: none; padding-left: 0.9rem; white-space: normal; }
+  .vl-dot { animation: none; }
+}
+
+/* Cards */
+.vl-card { background: var(--vl-surface); border: 1px solid var(--vl-line); border-radius: var(--vl-radius); padding: 1.1rem 1.25rem; margin: 0 0 1rem; }
+.vl-card h3 { margin: 0 0 0.35rem; }
+.vl-card p { margin: 0; color: var(--vl-muted); font-size: 0.92rem; }
+.vl-card ul { margin: 0.2rem 0 0; padding-left: 1.1rem; color: var(--vl-muted); font-size: 0.92rem; }
+
+/* Live price */
+.vl-live { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1rem; background: var(--vl-surface); border: 1px solid var(--vl-line); border-radius: var(--vl-radius); padding: 0.9rem 1.25rem; margin: 0.25rem 0 1rem; }
+.vl-live .name { color: var(--vl-muted); font-size: 0.9rem; }
+.vl-live .price { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.vl-live .chg { font-weight: 600; font-variant-numeric: tabular-nums; }
+.vl-live .chg.up { color: var(--vl-up); } .vl-live .chg.down { color: var(--vl-down); }
+.vl-live .meta { margin-left: auto; color: var(--vl-muted); font-size: 0.78rem; display: flex; align-items: center; gap: 0.4rem; }
+.vl-live .meta .vl-dot { background: var(--vl-up); }
+
+/* Metrics */
+[data-testid="stMetric"] { background: var(--vl-surface); border: 1px solid var(--vl-line); border-radius: var(--vl-radius); padding: 0.8rem 1rem; }
+[data-testid="stMetricLabel"] { color: var(--vl-muted); }
+[data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+/* Form containers and expanders */
+[data-testid="stForm"] { background: var(--vl-surface); border: 1px solid var(--vl-line); border-radius: var(--vl-radius); }
+[data-testid="stExpander"] { background: var(--vl-surface); border: 1px solid var(--vl-line); border-radius: var(--vl-radius); }
+.stButton > button, .stFormSubmitButton > button, .stDownloadButton > button { border-radius: 8px; font-weight: 600; }
+.stTabs [data-baseweb="tab-list"] { gap: 0.25rem; }
+
+/* About */
+.vl-status { display: inline-flex; align-items: center; gap: 0.5rem; background: #e7f6ee; color: #0a6b43; border: 1px solid #bfe6d1; border-radius: 999px; padding: 0.3rem 0.8rem; font-size: 0.85rem; font-weight: 600; }
+.vl-status .vl-dot { background: var(--vl-up); }
+.vl-chip { display: inline-block; background: #eef2fb; color: #1d3a8a; border-radius: 999px; padding: 0.18rem 0.7rem; margin: 0 0.35rem 0.4rem 0; font-size: 0.82rem; font-weight: 500; }
+.vl-about h1 { font-size: 2.1rem !important; margin: 0 !important; padding: 0 !important; line-height: 1.15 !important; }
+.vl-about .role { color: var(--vl-muted); margin: 0.2rem 0 0.7rem; }
+.vl-about .bio { font-size: 1.02rem; max-width: 62ch; }
+
+/* Notices */
+.vl-note { color: var(--vl-muted); font-size: 0.8rem; line-height: 1.5; margin-top: 1.5rem; }
+
+/* Keyboard focus */
+.stApp :focus-visible { outline: 2px solid var(--vl-accent); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .vl-head h1 { font-size: 1.5rem !important; }
+  .vl-live .price { font-size: 1.6rem; }
+  .vl-live .meta { margin-left: 0; width: 100%; }
+  .vl-banner .vl-pill span.txt { display: none; }
+}
+
+[data-testid="stImage"] img { border-radius: 12px; border: 1px solid var(--vl-line); }

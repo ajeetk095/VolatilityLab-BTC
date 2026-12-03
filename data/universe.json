@@ -1,0 +1,805 @@
+{
+ "_comment": "Static fallback snapshot of the largest crypto assets by market cap. The app refreshes ranking live from CoinGecko when reachable.",
+ "assets": [
+  {
+   "rank": 1,
+   "id": "bitcoin",
+   "symbol": "BTC",
+   "name": "Bitcoin",
+   "kind": "crypto",
+   "yahoo": "BTC-USD"
+  },
+  {
+   "rank": 2,
+   "id": "ethereum",
+   "symbol": "ETH",
+   "name": "Ethereum",
+   "kind": "crypto",
+   "yahoo": "ETH-USD"
+  },
+  {
+   "rank": 3,
+   "id": "tether",
+   "symbol": "USDT",
+   "name": "Tether",
+   "kind": "stablecoin",
+   "yahoo": "USDT-USD"
+  },
+  {
+   "rank": 4,
+   "id": "ripple",
+   "symbol": "XRP",
+   "name": "XRP",
+   "kind": "crypto",
+   "yahoo": "XRP-USD"
+  },
+  {
+   "rank": 5,
+   "id": "binancecoin",
+   "symbol": "BNB",
+   "name": "BNB",
+   "kind": "crypto",
+   "yahoo": "BNB-USD"
+  },
+  {
+   "rank": 6,
+   "id": "solana",
+   "symbol": "SOL",
+   "name": "Solana",
+   "kind": "crypto",
+   "yahoo": "SOL-USD"
+  },
+  {
+   "rank": 7,
+   "id": "usd-coin",
+   "symbol": "USDC",
+   "name": "USDC",
+   "kind": "stablecoin",
+   "yahoo": "USDC-USD"
+  },
+  {
+   "rank": 8,
+   "id": "tron",
+   "symbol": "TRX",
+   "name": "TRON",
+   "kind": "crypto",
+   "yahoo": "TRX-USD"
+  },
+  {
+   "rank": 9,
+   "id": "dogecoin",
+   "symbol": "DOGE",
+   "name": "Dogecoin",
+   "kind": "crypto",
+   "yahoo": "DOGE-USD"
+  },
+  {
+   "rank": 10,
+   "id": "cardano",
+   "symbol": "ADA",
+   "name": "Cardano",
+   "kind": "crypto",
+   "yahoo": "ADA-USD"
+  },
+  {
+   "rank": 11,
+   "id": "staked-ether",
+   "symbol": "STETH",
+   "name": "Lido Staked Ether",
+   "kind": "wrapped",
+   "yahoo": "STETH-USD"
+  },
+  {
+   "rank": 12,
+   "id": "hyperliquid",
+   "symbol": "HYPE",
+   "name": "Hyperliquid",
+   "kind": "crypto",
+   "yahoo": "HYPE-USD"
+  },
+  {
+   "rank": 13,
+   "id": "chainlink",
+   "symbol": "LINK",
+   "name": "Chainlink",
+   "kind": "crypto",
+   "yahoo": "LINK-USD"
+  },
+  {
+   "rank": 14,
+   "id": "wrapped-bitcoin",
+   "symbol": "WBTC",
+   "name": "Wrapped Bitcoin",
+   "kind": "wrapped",
+   "yahoo": "WBTC-USD"
+  },
+  {
+   "rank": 15,
+   "id": "bitcoin-cash",
+   "symbol": "BCH",
+   "name": "Bitcoin Cash",
+   "kind": "crypto",
+   "yahoo": "BCH-USD"
+  },
+  {
+   "rank": 16,
+   "id": "stellar",
+   "symbol": "XLM",
+   "name": "Stellar",
+   "kind": "crypto",
+   "yahoo": "XLM-USD"
+  },
+  {
+   "rank": 17,
+   "id": "avalanche-2",
+   "symbol": "AVAX",
+   "name": "Avalanche",
+   "kind": "crypto",
+   "yahoo": "AVAX-USD"
+  },
+  {
+   "rank": 18,
+   "id": "sui",
+   "symbol": "SUI",
+   "name": "Sui",
+   "kind": "crypto",
+   "yahoo": "SUI20947-USD"
+  },
+  {
+   "rank": 19,
+   "id": "leo-token",
+   "symbol": "LEO",
+   "name": "UNUS SED LEO",
+   "kind": "crypto",
+   "yahoo": "LEO-USD"
+  },
+  {
+   "rank": 20,
+   "id": "hedera-hashgraph",
+   "symbol": "HBAR",
+   "name": "Hedera",
+   "kind": "crypto",
+   "yahoo": "HBAR-USD"
+  },
+  {
+   "rank": 21,
+   "id": "shiba-inu",
+   "symbol": "SHIB",
+   "name": "Shiba Inu",
+   "kind": "crypto",
+   "yahoo": "SHIB-USD"
+  },
+  {
+   "rank": 22,
+   "id": "litecoin",
+   "symbol": "LTC",
+   "name": "Litecoin",
+   "kind": "crypto",
+   "yahoo": "LTC-USD"
+  },
+  {
+   "rank": 23,
+   "id": "the-open-network",
+   "symbol": "TON",
+   "name": "Toncoin",
+   "kind": "crypto",
+   "yahoo": "TON11419-USD"
+  },
+  {
+   "rank": 24,
+   "id": "monero",
+   "symbol": "XMR",
+   "name": "Monero",
+   "kind": "crypto",
+   "yahoo": "XMR-USD"
+  },
+  {
+   "rank": 25,
+   "id": "polkadot",
+   "symbol": "DOT",
+   "name": "Polkadot",
+   "kind": "crypto",
+   "yahoo": "DOT-USD"
+  },
+  {
+   "rank": 26,
+   "id": "dai",
+   "symbol": "DAI",
+   "name": "Dai",
+   "kind": "stablecoin",
+   "yahoo": "DAI-USD"
+  },
+  {
+   "rank": 27,
+   "id": "crypto-com-chain",
+   "symbol": "CRO",
+   "name": "Cronos",
+   "kind": "crypto",
+   "yahoo": "CRO-USD"
+  },
+  {
+   "rank": 28,
+   "id": "uniswap",
+   "symbol": "UNI",
+   "name": "Uniswap",
+   "kind": "crypto",
+   "yahoo": "UNI7083-USD"
+  },
+  {
+   "rank": 29,
+   "id": "aave",
+   "symbol": "AAVE",
+   "name": "Aave",
+   "kind": "crypto",
+   "yahoo": "AAVE-USD"
+  },
+  {
+   "rank": 30,
+   "id": "pepe",
+   "symbol": "PEPE",
+   "name": "Pepe",
+   "kind": "crypto",
+   "yahoo": "PEPE24478-USD"
+  },
+  {
+   "rank": 31,
+   "id": "bitget-token",
+   "symbol": "BGB",
+   "name": "Bitget Token",
+   "kind": "crypto",
+   "yahoo": "BGB-USD"
+  },
+  {
+   "rank": 32,
+   "id": "ethereum-classic",
+   "symbol": "ETC",
+   "name": "Ethereum Classic",
+   "kind": "crypto",
+   "yahoo": "ETC-USD"
+  },
+  {
+   "rank": 33,
+   "id": "near",
+   "symbol": "NEAR",
+   "name": "NEAR Protocol",
+   "kind": "crypto",
+   "yahoo": "NEAR-USD"
+  },
+  {
+   "rank": 34,
+   "id": "internet-computer",
+   "symbol": "ICP",
+   "name": "Internet Computer",
+   "kind": "crypto",
+   "yahoo": "ICP-USD"
+  },
+  {
+   "rank": 35,
+   "id": "aptos",
+   "symbol": "APT",
+   "name": "Aptos",
+   "kind": "crypto",
+   "yahoo": "APT21794-USD"
+  },
+  {
+   "rank": 36,
+   "id": "ondo-finance",
+   "symbol": "ONDO",
+   "name": "Ondo",
+   "kind": "crypto",
+   "yahoo": "ONDO-USD"
+  },
+  {
+   "rank": 37,
+   "id": "bittensor",
+   "symbol": "TAO",
+   "name": "Bittensor",
+   "kind": "crypto",
+   "yahoo": "TAO22974-USD"
+  },
+  {
+   "rank": 38,
+   "id": "kaspa",
+   "symbol": "KAS",
+   "name": "Kaspa",
+   "kind": "crypto",
+   "yahoo": "KAS-USD"
+  },
+  {
+   "rank": 39,
+   "id": "okb",
+   "symbol": "OKB",
+   "name": "OKB",
+   "kind": "crypto",
+   "yahoo": "OKB-USD"
+  },
+  {
+   "rank": 40,
+   "id": "polygon-ecosystem-token",
+   "symbol": "POL",
+   "name": "POL (ex-MATIC)",
+   "kind": "crypto",
+   "yahoo": "POL28321-USD"
+  },
+  {
+   "rank": 41,
+   "id": "arbitrum",
+   "symbol": "ARB",
+   "name": "Arbitrum",
+   "kind": "crypto",
+   "yahoo": "ARB11841-USD"
+  },
+  {
+   "rank": 42,
+   "id": "algorand",
+   "symbol": "ALGO",
+   "name": "Algorand",
+   "kind": "crypto",
+   "yahoo": "ALGO-USD"
+  },
+  {
+   "rank": 43,
+   "id": "cosmos",
+   "symbol": "ATOM",
+   "name": "Cosmos",
+   "kind": "crypto",
+   "yahoo": "ATOM-USD"
+  },
+  {
+   "rank": 44,
+   "id": "filecoin",
+   "symbol": "FIL",
+   "name": "Filecoin",
+   "kind": "crypto",
+   "yahoo": "FIL-USD"
+  },
+  {
+   "rank": 45,
+   "id": "vechain",
+   "symbol": "VET",
+   "name": "VeChain",
+   "kind": "crypto",
+   "yahoo": "VET-USD"
+  },
+  {
+   "rank": 46,
+   "id": "render-token",
+   "symbol": "RENDER",
+   "name": "Render",
+   "kind": "crypto",
+   "yahoo": "RENDER-USD"
+  },
+  {
+   "rank": 47,
+   "id": "official-trump",
+   "symbol": "TRUMP",
+   "name": "Official Trump",
+   "kind": "crypto",
+   "yahoo": "TRUMP-USD"
+  },
+  {
+   "rank": 48,
+   "id": "injective-protocol",
+   "symbol": "INJ",
+   "name": "Injective",
+   "kind": "crypto",
+   "yahoo": "INJ-USD"
+  },
+  {
+   "rank": 49,
+   "id": "sei-network",
+   "symbol": "SEI",
+   "name": "Sei",
+   "kind": "crypto",
+   "yahoo": "SEI-USD"
+  },
+  {
+   "rank": 50,
+   "id": "blockstack",
+   "symbol": "STX",
+   "name": "Stacks",
+   "kind": "crypto",
+   "yahoo": "STX-USD"
+  },
+  {
+   "rank": 51,
+   "id": "optimism",
+   "symbol": "OP",
+   "name": "Optimism",
+   "kind": "crypto",
+   "yahoo": "OP11840-USD"
+  },
+  {
+   "rank": 52,
+   "id": "immutable-x",
+   "symbol": "IMX",
+   "name": "Immutable",
+   "kind": "crypto",
+   "yahoo": "IMX-USD"
+  },
+  {
+   "rank": 53,
+   "id": "the-graph",
+   "symbol": "GRT",
+   "name": "The Graph",
+   "kind": "crypto",
+   "yahoo": "GRT-USD"
+  },
+  {
+   "rank": 54,
+   "id": "lido-dao",
+   "symbol": "LDO",
+   "name": "Lido DAO",
+   "kind": "crypto",
+   "yahoo": "LDO-USD"
+  },
+  {
+   "rank": 55,
+   "id": "maker",
+   "symbol": "MKR",
+   "name": "Maker",
+   "kind": "crypto",
+   "yahoo": "MKR-USD"
+  },
+  {
+   "rank": 56,
+   "id": "quant-network",
+   "symbol": "QNT",
+   "name": "Quant",
+   "kind": "crypto",
+   "yahoo": "QNT-USD"
+  },
+  {
+   "rank": 57,
+   "id": "tezos",
+   "symbol": "XTZ",
+   "name": "Tezos",
+   "kind": "crypto",
+   "yahoo": "XTZ-USD"
+  },
+  {
+   "rank": 58,
+   "id": "axie-infinity",
+   "symbol": "AXS",
+   "name": "Axie Infinity",
+   "kind": "crypto",
+   "yahoo": "AXS-USD"
+  },
+  {
+   "rank": 59,
+   "id": "the-sandbox",
+   "symbol": "SAND",
+   "name": "The Sandbox",
+   "kind": "crypto",
+   "yahoo": "SAND-USD"
+  },
+  {
+   "rank": 60,
+   "id": "decentraland",
+   "symbol": "MANA",
+   "name": "Decentraland",
+   "kind": "crypto",
+   "yahoo": "MANA-USD"
+  },
+  {
+   "rank": 61,
+   "id": "theta-token",
+   "symbol": "THETA",
+   "name": "Theta Network",
+   "kind": "crypto",
+   "yahoo": "THETA-USD"
+  },
+  {
+   "rank": 62,
+   "id": "flow",
+   "symbol": "FLOW",
+   "name": "Flow",
+   "kind": "crypto",
+   "yahoo": "FLOW-USD"
+  },
+  {
+   "rank": 63,
+   "id": "chiliz",
+   "symbol": "CHZ",
+   "name": "Chiliz",
+   "kind": "crypto",
+   "yahoo": "CHZ-USD"
+  },
+  {
+   "rank": 64,
+   "id": "neo",
+   "symbol": "NEO",
+   "name": "Neo",
+   "kind": "crypto",
+   "yahoo": "NEO-USD"
+  },
+  {
+   "rank": 65,
+   "id": "iota",
+   "symbol": "IOTA",
+   "name": "IOTA",
+   "kind": "crypto",
+   "yahoo": "IOTA-USD"
+  },
+  {
+   "rank": 66,
+   "id": "elrond-erd-2",
+   "symbol": "EGLD",
+   "name": "MultiversX",
+   "kind": "crypto",
+   "yahoo": "EGLD-USD"
+  },
+  {
+   "rank": 67,
+   "id": "kucoin-shares",
+   "symbol": "KCS",
+   "name": "KuCoin Token",
+   "kind": "crypto",
+   "yahoo": "KCS-USD"
+  },
+  {
+   "rank": 68,
+   "id": "gala",
+   "symbol": "GALA",
+   "name": "Gala",
+   "kind": "crypto",
+   "yahoo": "GALA-USD"
+  },
+  {
+   "rank": 69,
+   "id": "curve-dao-token",
+   "symbol": "CRV",
+   "name": "Curve DAO",
+   "kind": "crypto",
+   "yahoo": "CRV-USD"
+  },
+  {
+   "rank": 70,
+   "id": "havven",
+   "symbol": "SNX",
+   "name": "Synthetix",
+   "kind": "crypto",
+   "yahoo": "SNX-USD"
+  },
+  {
+   "rank": 71,
+   "id": "compound-governance-token",
+   "symbol": "COMP",
+   "name": "Compound",
+   "kind": "crypto",
+   "yahoo": "COMP-USD"
+  },
+  {
+   "rank": 72,
+   "id": "zcash",
+   "symbol": "ZEC",
+   "name": "Zcash",
+   "kind": "crypto",
+   "yahoo": "ZEC-USD"
+  },
+  {
+   "rank": 73,
+   "id": "dash",
+   "symbol": "DASH",
+   "name": "Dash",
+   "kind": "crypto",
+   "yahoo": "DASH-USD"
+  },
+  {
+   "rank": 74,
+   "id": "thorchain",
+   "symbol": "RUNE",
+   "name": "THORChain",
+   "kind": "crypto",
+   "yahoo": "RUNE-USD"
+  },
+  {
+   "rank": 75,
+   "id": "bonk",
+   "symbol": "BONK",
+   "name": "Bonk",
+   "kind": "crypto",
+   "yahoo": "BONK-USD"
+  },
+  {
+   "rank": 76,
+   "id": "dogwifcoin",
+   "symbol": "WIF",
+   "name": "dogwifhat",
+   "kind": "crypto",
+   "yahoo": "WIF-USD"
+  },
+  {
+   "rank": 77,
+   "id": "floki",
+   "symbol": "FLOKI",
+   "name": "FLOKI",
+   "kind": "crypto",
+   "yahoo": "FLOKI-USD"
+  },
+  {
+   "rank": 78,
+   "id": "jupiter-exchange-solana",
+   "symbol": "JUP",
+   "name": "Jupiter",
+   "kind": "crypto",
+   "yahoo": "JUP-USD"
+  },
+  {
+   "rank": 79,
+   "id": "pyth-network",
+   "symbol": "PYTH",
+   "name": "Pyth Network",
+   "kind": "crypto",
+   "yahoo": "PYTH-USD"
+  },
+  {
+   "rank": 80,
+   "id": "celestia",
+   "symbol": "TIA",
+   "name": "Celestia",
+   "kind": "crypto",
+   "yahoo": "TIA22861-USD"
+  },
+  {
+   "rank": 81,
+   "id": "worldcoin-wld",
+   "symbol": "WLD",
+   "name": "Worldcoin",
+   "kind": "crypto",
+   "yahoo": "WLD-USD"
+  },
+  {
+   "rank": 82,
+   "id": "ethena",
+   "symbol": "ENA",
+   "name": "Ethena",
+   "kind": "crypto",
+   "yahoo": "ENA-USD"
+  },
+  {
+   "rank": 83,
+   "id": "pendle",
+   "symbol": "PENDLE",
+   "name": "Pendle",
+   "kind": "crypto",
+   "yahoo": "PENDLE-USD"
+  },
+  {
+   "rank": 84,
+   "id": "jasmycoin",
+   "symbol": "JASMY",
+   "name": "JasmyCoin",
+   "kind": "crypto",
+   "yahoo": "JASMY-USD"
+  },
+  {
+   "rank": 85,
+   "id": "arweave",
+   "symbol": "AR",
+   "name": "Arweave",
+   "kind": "crypto",
+   "yahoo": "AR-USD"
+  },
+  {
+   "rank": 86,
+   "id": "gnosis",
+   "symbol": "GNO",
+   "name": "Gnosis",
+   "kind": "crypto",
+   "yahoo": "GNO-USD"
+  },
+  {
+   "rank": 87,
+   "id": "pancakeswap-token",
+   "symbol": "CAKE",
+   "name": "PancakeSwap",
+   "kind": "crypto",
+   "yahoo": "CAKE-USD"
+  },
+  {
+   "rank": 88,
+   "id": "terra-luna",
+   "symbol": "LUNC",
+   "name": "Terra Luna Classic",
+   "kind": "crypto",
+   "yahoo": "LUNC-USD"
+  },
+  {
+   "rank": 89,
+   "id": "ethena-usde",
+   "symbol": "USDE",
+   "name": "Ethena USDe",
+   "kind": "stablecoin",
+   "yahoo": "USDE-USD"
+  },
+  {
+   "rank": 90,
+   "id": "first-digital-usd",
+   "symbol": "FDUSD",
+   "name": "First Digital USD",
+   "kind": "stablecoin",
+   "yahoo": "FDUSD-USD"
+  },
+  {
+   "rank": 91,
+   "id": "paypal-usd",
+   "symbol": "PYUSD",
+   "name": "PayPal USD",
+   "kind": "stablecoin",
+   "yahoo": "PYUSD-USD"
+  },
+  {
+   "rank": 92,
+   "id": "weth",
+   "symbol": "WETH",
+   "name": "Wrapped Ether",
+   "kind": "wrapped",
+   "yahoo": "WETH-USD"
+  },
+  {
+   "rank": 93,
+   "id": "mantle",
+   "symbol": "MNT",
+   "name": "Mantle",
+   "kind": "crypto",
+   "yahoo": "MNT-USD"
+  },
+  {
+   "rank": 94,
+   "id": "pax-gold",
+   "symbol": "PAXG",
+   "name": "PAX Gold",
+   "kind": "commodity",
+   "yahoo": "PAXG-USD"
+  },
+  {
+   "rank": 95,
+   "id": "nexo",
+   "symbol": "NEXO",
+   "name": "Nexo",
+   "kind": "crypto",
+   "yahoo": "NEXO-USD"
+  },
+  {
+   "rank": 96,
+   "id": "bittorrent",
+   "symbol": "BTT",
+   "name": "BitTorrent",
+   "kind": "crypto",
+   "yahoo": "BTT-USD"
+  },
+  {
+   "rank": 97,
+   "id": "enjincoin",
+   "symbol": "ENJ",
+   "name": "Enjin Coin",
+   "kind": "crypto",
+   "yahoo": "ENJ-USD"
+  },
+  {
+   "rank": 98,
+   "id": "basic-attention-token",
+   "symbol": "BAT",
+   "name": "Basic Attention Token",
+   "kind": "crypto",
+   "yahoo": "BAT-USD"
+  },
+  {
+   "rank": 99,
+   "id": "1inch",
+   "symbol": "1INCH",
+   "name": "1inch",
+   "kind": "crypto",
+   "yahoo": "1INCH-USD"
+  },
+  {
+   "rank": 100,
+   "id": "virtual-protocol",
+   "symbol": "VIRTUAL",
+   "name": "Virtuals Protocol",
+   "kind": "crypto",
+   "yahoo": "VIRTUAL-USD"
+  }
+ ]
+}

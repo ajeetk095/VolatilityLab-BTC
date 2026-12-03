@@ -1,46 +1,84 @@
-# VolatilityLab-BTC
+# VolatilityLab
 
-**See the risk. Understand the range.** VolatilityLab is a multi-page, interactive Streamlit research app for crypto-market volatility, transparent scenario analysis and financial econometrics. It is an educational decision-support project, not investment advice.
+**Crypto volatility, risk and scenario analysis for the 100 largest crypto assets.**
+Live prices, a GJR-GARCH Student-t simulator, statistical diagnostics and an AI assistant on every page. Bitcoin is the default; any asset is one dropdown away.
 
-## Run locally
+> Educational research tool, not investment advice. Scenario ranges are model outputs, not forecasts.
+
+| Page | What it does |
+|---|---|
+| **Dashboard** | Live price card (refreshes every 30 s), volatility regime, trend, drawdown, VaR, market overview |
+| **Simulations** | Fit a GJR-GARCH(1,1)-t (or GARCH-t / bootstrap) model to live data and simulate up to 5,000 paths over 7 to 365 days; or upload your own CSV |
+| **Analysis** | Skewness, kurtosis, normal comparison, ARCH-LM, Ljung-Box, outlier study, ADF/KPSS, VaR/ES under three assumptions |
+| **Research** | Key findings, methodology, formulas and previews of the original notebook, report and slides |
+| **About** | Developer profile, availability ticker for recruiters, Gmail-backed contact form |
+
+## Quick start
 
 ```bash
-python -m venv .venv
-# activate the environment, then:
+python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Streamlit discovers the five pages in `pages/`: Dashboard, Simulations, Advanced analysis, Research & methodology, and About the developer. Existing project artifacts remain in the repository: `VolatilityLab_BTC.ipynb`, `VolatilityLab-BTC_Report.docx`, and `VolatilityLab-BTC_Presentation.pptx`.
+Everything works without any keys. Optional configuration (see `.env.example` and `.streamlit/secrets.toml.example`):
 
-## Market data and simulation
+| Feature | Settings |
+|---|---|
+| Contact form | `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD` ([create an app password](https://myaccount.google.com/apppasswords)), `CONTACT_TO_EMAIL` |
+| AI assistant | `OPENROUTER_API_KEY` and/or `NVIDIA_API_KEY` (without a key, a built-in explainer answers from the page's figures) |
+| Higher market-data limits | `COINGECKO_API_KEY` (free demo key) |
+| About-page links | `LINKEDIN_URL`, `GITHUB_URL` |
 
-Live daily history is retrieved through Yahoo Finance (`yfinance`), so availability and delay depend on that service. The simulation page lets you select ticker, date range, scenario horizon and path count, or upload a tested CSV with a date/time column and `Close`, `Adj Close` or `Price` column. The country and market fields describe the user's analysis context; they do not alter the Yahoo Finance feed. A GJR-GARCH(1,1) model with Student-t errors is attempted; if it cannot be fit, the app clearly labels and uses a historical bootstrap. Scenario ranges are not point predictions and cannot account for news or future regime shifts.
+## Project layout
 
-## Optional AI assistant
-
-The page assistant is disabled unless credentials are configured. It tries OpenRouter first and NVIDIA NIM second; provider failures, including quota/rate-limit responses, trigger fallback. Configure keys as environment variables or Streamlit secrets; do not commit secrets.
-
-```toml
-# .streamlit/secrets.toml (keep this file private)
-OPENROUTER_API_KEY = "..."
-OPENROUTER_MODEL = "meta-llama/llama-3.3-70b-instruct:free"
-NVIDIA_API_KEY = "..."
-NVIDIA_MODEL = "meta/llama-3.3-70b-instruct"
+```
+app.py                  entry point: page config, navigation, shared chrome
+views/                  one thin script per page (dashboard, simulations, analysis, research, about)
+volatilitylab/
+  config.py             settings, limits, secret access
+  universe.py           top-100 asset list (static snapshot + live re-ranking)
+  data.py               Yahoo Finance / CoinGecko access, validation, CSV parsing
+  services.py           cached service layer used by pages
+  quant.py              returns, risk metrics, GJR-GARCH-t fit and simulation
+  stats.py              diagnostics: ARCH-LM, Ljung-Box, ADF/KPSS, outliers, VaR/ES
+  assistant.py          streaming AI providers + offline explainer
+  contact.py            Gmail SMTP delivery
+  security.py           validation, escaping, redaction, rate limiting
+  previews.py           safe previews of research files
+  ui/                   theme, shared components, Plotly charts
+assets/                 stylesheet, logo, favicon, developer photo
+data/universe.json      static top-100 snapshot
+docs/                   architecture, deployment, security review, research deliverables
+tests/                  unit tests and UI smoke test
 ```
 
-## Optional Gmail contact delivery
+## Data and model
 
-The contact form sends through Gmail SMTP SSL. Use a Gmail app password, not your normal account password. Set `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD`, and `CONTACT_TO_EMAIL` as environment variables or Streamlit secrets. The message form only reports success and clears after SMTP confirms delivery.
+- **Universe:** top 100 by market cap. Ranking refreshes live from CoinGecko; a bundled snapshot is the fallback. Stablecoins, wrapped and commodity-backed tokens are labelled.
+- **History:** Yahoo Finance daily closes (deep history). If Yahoo has no usable series, or its ticker disagrees with the live price (look-alike symbols), CoinGecko (about one year) is used. The source is always shown.
+- **Live price:** CoinGecko spot, cached about 20 s. The Simulations page can start from it.
+- **Model:** `h_t = ω + (α + γ·1[ε_{t-1}<0])·ε²_{t-1} + β·h_{t-1}`, Student-t innovations, maximum likelihood with SciPy on the latest 1,500 returns. If fitting fails the page says so and uses a historical bootstrap. Zero drift; no news or regime shifts.
 
-## Project assets
+## Development
 
-Place a profile image and any additional source documents in `assets/`. Supported profile image names include `profile.jpg`, `profile.jpeg`, `profile.png`, and `developer.jpg`. Source notebook, report, and presentation remain linked in Research & methodology. See `assets/README.md` for the expected structure.
+```bash
+make install   # dev dependencies
+make lint      # ruff
+make test      # unit tests (pytest)
+make smoke     # executes every page against a stubbed Streamlit with mocked data
+make audit     # bandit + pip-audit
+make lock      # hash-pinned requirements.lock
+```
 
-## Existing research
+Docker: `docker build -t volatilitylab . && docker run -p 8501:8501 --env-file .env volatilitylab`.
 
-The project investigates skewness, excess kurtosis and heteroscedasticity, outlier sensitivity, and price/return stationarity with ADF and KPSS tests, comparing Bitcoin data with simulated normal returns. It includes a Jupyter notebook, written report, and presentation. The app preserves these original artifacts and explains the project formulas and assumptions.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md), [docs/SECURITY_REVIEW.md](docs/SECURITY_REVIEW.md) and [SECURITY.md](SECURITY.md).
 
-## Disclaimer
+## Origin
 
-Cryptocurrency markets are volatile and can result in total loss. Results are research illustrations, not investment recommendations. Verify data, assumptions, and outputs independently and consult a qualified financial professional.
+Started as the MScFE 610 Financial Econometrics group project (Group 8665) on Bitcoin return behaviour; the original notebook, report and presentation are in `docs/research/`.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
