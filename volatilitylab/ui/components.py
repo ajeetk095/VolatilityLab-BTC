@@ -18,7 +18,8 @@ def page_header(title: str, subtitle: str) -> None:
 
 
 def plot(fig, key: str) -> None:
-    st.plotly_chart(fig, config=PLOT_CONFIG, key=key)
+    st.plotly_chart(fig, config=PLOT_CONFIG, key=key, use_container_width=True)
+
 
 
 def asset_picker(universe: list[Asset], key: str, label: str = "Crypto asset") -> Asset:
