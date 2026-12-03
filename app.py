@@ -6,7 +6,7 @@ import streamlit as st
 from PIL import Image
 
 from volatilitylab.config import ASSETS_DIR
-from volatilitylab.ui.theme import apply_theme, render_banner, render_sidebar_footer
+from volatilitylab.ui.theme import apply_theme, render_sidebar_footer
 
 st.set_page_config(
     page_title="VolatilityLab · Crypto risk analytics",
@@ -31,5 +31,4 @@ PAGES = {
 apply_theme()
 page = st.navigation(PAGES)
 render_sidebar_footer()
-render_banner()
 page.run()
