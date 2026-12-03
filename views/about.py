@@ -73,36 +73,35 @@ c3.markdown(
 
 st.markdown("### Get in touch")
 st.write("Hiring for quantitative research or financial engineering? Send a message and I will reply by email.")
-
 if not contact.is_configured():
-    st.info("The contact form is not available right now. Please check back soon.")
-else:
-    with st.form("contact_form", clear_on_submit=True):
-        a, b = st.columns(2)
-        name = a.text_input("Your name", max_chars=120)
-        email = b.text_input("Your email", max_chars=254)
-        subject = st.text_input("Subject", max_chars=160)
-        message = st.text_area("Message", height=150, max_chars=5000)
-        send = st.form_submit_button("Send message", type="primary")
-    if send:
-        now = time.monotonic()
-        last = st.session_state.get("contact_last_sent", -1e9)
-        error = contact.validate(name, email, subject, message)
-        if error:
-            st.error(error)
-        elif now - last < config.CONTACT_COOLDOWN_SECONDS:
-            st.warning(f"Please wait {int(config.CONTACT_COOLDOWN_SECONDS - (now - last))} seconds before sending another message.")
-        elif not _daily_limiter().allow():
-            st.error("The contact form has reached its daily limit. Please try again tomorrow.")
+    st.info("The contact form is available, but email delivery is not configured yet.")
+
+with st.form("contact_form", clear_on_submit=True):
+    a, b = st.columns(2)
+    name = a.text_input("Your name", max_chars=120)
+    email = b.text_input("Your email", max_chars=254)
+    subject = st.text_input("Subject", max_chars=160)
+    message = st.text_area("Message", height=150, max_chars=5000)
+    send = st.form_submit_button("Send message", type="primary")
+if send:
+    now = time.monotonic()
+    last = st.session_state.get("contact_last_sent", -1e9)
+    error = contact.validate(name, email, subject, message)
+    if error:
+        st.error(error)
+    elif now - last < config.CONTACT_COOLDOWN_SECONDS:
+        st.warning(f"Please wait {int(config.CONTACT_COOLDOWN_SECONDS - (now - last))} seconds before sending another message.")
+    elif not _daily_limiter().allow():
+        st.error("The contact form has reached its daily limit. Please try again tomorrow.")
+    else:
+        with st.spinner("Sending…"):
+            result = contact.send(name, email, subject, message)
+        if result.ok:
+            st.session_state["contact_last_sent"] = now
+            st.success(result.message)
         else:
-            with st.spinner("Sending…"):
-                result = contact.send(name, email, subject, message)
-            if result.ok:
-                st.session_state["contact_last_sent"] = now
-                st.success(result.message)
-            else:
-                st.error(result.message)
-    st.caption("Please do not include passwords or sensitive financial information.")
+            st.error(result.message)
+st.caption("Please do not include passwords or sensitive financial information.")
 
 ctx = PageContext(
     "About the developer", "",
