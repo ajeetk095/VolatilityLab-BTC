@@ -1,7 +1,7 @@
 # Runtime dependencies. Ranges are bounded below for security fixes and above for stability.
 # For fully reproducible installs, generate a hash-pinned lock file:  make lock
 streamlit>=1.46,<2
-pandas>=2.2,<4
+pandas>=2.3.3,<4
 numpy>=1.26,<3
 scipy>=1.11,<2
 statsmodels>=0.14.2,<1
